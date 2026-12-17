@@ -41,6 +41,26 @@
     {
       "author": "MTool",
       "category": "media",
+      "glyph": "compressor",
+      "id": "com.mtool.compressor",
+      "minAppVersion": "0.4.0",
+      "name": "Compressor",
+      "permissions": [
+        "fs:read:picked",
+        "fs:write:picked",
+        "media:ffmpeg"
+      ],
+      "publishedAt": "2026-12-17",
+      "sha256": "21bf6494f34c750a8e391ecbe4caf64afdf109d629dfd4883315f12e356e2c91",
+      "size": 3624,
+      "summary": "Сжатие видео, фото и аудио в один клик: пять пресетов качества, форматы результата, разрешение и битрейт, аппаратное ускорение (NVENC, Quick Sync, AMF, Media Foundation), сохранение метаданных и тегов. Поддерживает папки и пакетную обработку.",
+      "tier": "A",
+      "url": "packages/com.mtool.compressor-1.0.0.mtpkg",
+      "version": "1.0.0"
+    },
+    {
+      "author": "MTool",
+      "category": "media",
       "glyph": "converter",
       "id": "com.mtool.converter",
       "minAppVersion": "0.1.0",
