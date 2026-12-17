@@ -1,11 +1,11 @@
 {
-  "version": "0.4.0",
-  "notes": "MTool 0.4.0",
-  "pub_date": "2026-12-17T20:59:44Z",
+  "version": "0.4.1",
+  "notes": "MTool 0.4.1",
+  "pub_date": "2026-12-17T21:36:12Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://dimmoks.github.io/mtool-registry/updates/MTool_0.4.0_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUeWovdWxuS01kNU9jVXhSOVBhckxEV3pFem9BVmJrbUlhUEtibHVEZUhWUEtNNFJ2YkJIdEc1OTBaMk9yUWY2bGpVZDRvK3MyRC9XbXRJSEhrT0gzMll4SkdkNXVxTWdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTQxMTc2CWZpbGU6TVRvb2xfMC40LjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuNC4wClBIeElqRWlObGk0Zi9qWFBnZ1prelU2eEJTNWdaNHFncmRMeE1ROG5iN3NEeTBiKzNtVDJqVlBkVU54MGI0VXpKbUsxekJYYTk3SzZvTUxVazBHckFnPT0K"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUeWovdWxuS01kNUdQaXVXVWZzQUpCSk1VdnY2OVJCTjMwMVNJWTZuZGhxVndBZ2NTakwxd1hPRU11TEF5U2lIQ0JGUzdFL1dtc2FsRmxMNFc4d1RUSzFnTWVpbjFIOFFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTQzMzY5CWZpbGU6TVRvb2xfMC40LjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuNC4xCmt2QU9pQitneEVGSmtrU2ppenZLbEYyZENmOWV5WkEwUzlaRUlrMWU5bkpkdkpDSW9XUEhqODVJSjV5TDdCQmdkaXlndGZCVUg2ZUcvOXVaVEVvMkF3PT0K",
+      "url": "https://dimmoks.github.io/mtool-registry/updates/MTool_0.4.1_x64-setup.exe"
     }
   }
 }
