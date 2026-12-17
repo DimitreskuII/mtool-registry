@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "notes": "MTool 0.2.0",
+  "pub_date": "2026-12-17T11:38:34Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUeWovdWxuS01kNUtoMFBpNk1sN2JCNHRHelpXZWFFK1dpcmpId1RnczlKU1BGbHR4QWh4YkQwV0wvd3FSTEtWWnBPY2JyMWhWWlVZTm90NEZjcjJKUnRaTXRDVGM3VVFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTA3NTExCWZpbGU6TVRvb2xfMC4yLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4wCnBiUWJZMElDdmdtclMxazlqd2p3L1ZRdGtCYzVzckVGTVJVS3YrWDRuUk5LZzRMaWs3Nkk0Qmh3Z09WVDREUDk2all4Mi8wdGI5LytuQ1VHN2Z5WENBPT0K",
+      "url": "https://dimmoks.github.io/mtool-registry/updates/MTool_0.2.0_x64-setup.exe"
+    }
+  }
+}
