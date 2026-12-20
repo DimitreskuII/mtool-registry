@@ -1,6 +1,6 @@
 {
-  "expiresAt": "2027-03-18",
-  "issuedAt": "2026-12-18",
+  "expiresAt": "2027-03-20",
+  "issuedAt": "2026-12-20",
   "items": [
     {
       "author": "MTool",
@@ -12,7 +12,7 @@
       "permissions": [
         "fs:read:picked"
       ],
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-20",
       "sha256": "bb8cd9f9748308ae206f16dc6f00eba852ee5d81aad10fa3735ee07282600de8",
       "size": 1592,
       "summary": "Считает SHA-256 выбранных файлов. Демонстрационный модуль движка: интерфейс описан декларативно, работу выполняет ядро MTool.",
@@ -30,7 +30,7 @@
       "permissions": [
         "fs:read:picked"
       ],
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-20",
       "sha256": "d41ccc455114699dbaab47fc352bbf2581a748779ae6995c58f43843badb96b8",
       "size": 1592,
       "summary": "Считает SHA-256 выбранных файлов. Демонстрационный модуль движка: интерфейс описан декларативно, работу выполняет ядро MTool.",
@@ -50,7 +50,7 @@
         "fs:write:picked",
         "media:ffmpeg"
       ],
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-20",
       "sha256": "21bf6494f34c750a8e391ecbe4caf64afdf109d629dfd4883315f12e356e2c91",
       "size": 3624,
       "summary": "Сжатие видео, фото и аудио в один клик: пять пресетов качества, форматы результата, разрешение и битрейт, аппаратное ускорение (NVENC, Quick Sync, AMF, Media Foundation), сохранение метаданных и тегов. Поддерживает папки и пакетную обработку.",
@@ -70,13 +70,33 @@
         "fs:write:picked",
         "media:ffmpeg"
       ],
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-20",
       "sha256": "09c2a6f100696f7eef615f9e58259710f1f2308f9232766a4916014203b8bffc",
       "size": 3786,
       "summary": "Сжатие видео, фото и аудио в один клик: пять пресетов качества, форматы результата, разрешение и битрейт, аппаратное ускорение (NVENC, Quick Sync, AMF, Media Foundation), сохранение метаданных и тегов. Поддерживает папки и пакетную обработку.",
       "tier": "A",
       "url": "packages/com.mtool.compressor-1.1.0.mtpkg",
       "version": "1.1.0"
+    },
+    {
+      "author": "MTool",
+      "category": "media",
+      "glyph": "compressor",
+      "id": "com.mtool.compressor",
+      "minAppVersion": "0.4.2",
+      "name": "Compressor",
+      "permissions": [
+        "fs:read:picked",
+        "fs:write:picked",
+        "media:ffmpeg"
+      ],
+      "publishedAt": "2026-12-20",
+      "sha256": "8145f35f7d87e16c40ca7a78bb035d14ecc03e2383568c5932993b51cd392833",
+      "size": 3905,
+      "summary": "Сжатие видео, фото и аудио в один клик: пять пресетов качества, форматы результата, разрешение и битрейт, аппаратное ускорение (NVENC, Quick Sync, AMF, Media Foundation), сохранение метаданных и тегов. Поддерживает папки и пакетную обработку.",
+      "tier": "A",
+      "url": "packages/com.mtool.compressor-1.3.0.mtpkg",
+      "version": "1.3.0"
     },
     {
       "author": "MTool",
@@ -90,7 +110,7 @@
         "fs:write:picked",
         "media:ffmpeg"
       ],
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-20",
       "sha256": "52f5904482a2c0b0992005ea285a42dfe403ca6d559d6e9ec1c304fa532f1d07",
       "size": 2548,
       "summary": "Единый конвертер: видео, звук, изображения (включая HEIC/AVIF и PDF), документы (DOCX, DOC, ODT, RTF, TXT, Markdown, HTML, PDF, PPTX, EPUB; Word ↔ PDF, PDF → Word и другие преобразования) и таблицы (CSV, TSV, JSON, XLSX, XLS → PDF/DOCX). Формат файлов определяется автоматически, допустимые форматы результата подбираются под выбранные файлы.",
@@ -109,7 +129,7 @@
         "fs:read:picked",
         "fs:write:picked"
       ],
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-20",
       "sha256": "29f96cd428305adacbea9de67515a78866c4338705c761d0f73e5f0f9dd84dfc",
       "size": 47771,
       "summary": "Регистр и статистика текста. Пример модуля Tier B: логика написана на Rust, собирается в WASM, подписывается и работает в песочнице с явными разрешениями и лимитами.",
