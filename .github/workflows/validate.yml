@@ -19,10 +19,10 @@ permissions:
   contents: read
 
 env:
-  # Публичный Release cli-v0.7.0 этого же репозитория с mtool.exe и его SHA-256.
+  # Публичный Release cli-v0.8.0 этого же репозитория с mtool.exe и его SHA-256.
   # При обновлении CLI обновите тег, файл и хеш.
-  MTOOL_CLI_URL: "https://github.com/Dimmoks/mtool-registry/releases/download/cli-v0.7.0/mtool.exe"
-  MTOOL_CLI_SHA256: "fea58d8a3d5b7bbe5f6193ef04ca9d9aa5c70b54a928c073d01ccc53652ffc5a"
+  MTOOL_CLI_URL: "https://github.com/Dimmoks/mtool-registry/releases/download/cli-v0.8.0/mtool.exe"
+  MTOOL_CLI_SHA256: "e3d4cd42305dfafeb2a72c619802380d46566a22432999fdb706a6ea68b5dfe4"
 
 jobs:
   check:
