@@ -30,7 +30,7 @@
       "authorStatus": "unverified",
       "category": "files",
       "downloadUrl": "https://github.com/Dimmoks/mtool-registry/releases/download/pkg-com.example.calculator-1.1.0/com.example.calculator-1.1.0.mtpkg",
-      "downloads": 0,
+      "downloads": 1,
       "firstPublishedAt": "2026-12-22",
       "glyph": "gear",
       "id": "com.example.calculator",
