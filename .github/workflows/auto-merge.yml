@@ -29,7 +29,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pr=$(gh api "repos/$REPO/commits/$HEAD_SHA/pulls" --jq '.[] | select(.state=="open") | .number' | head -n1)
+          # Коммиты из форка не находятся через commits/{sha}/pulls, поэтому ищем
+          # открытый PR по SHA головы ветки в общем списке PR репозитория.
+          pr=$(gh api "repos/$REPO/pulls?state=open&per_page=100" \
+            --jq ".[] | select(.head.sha==\"$HEAD_SHA\") | .number" | head -n1)
           if [ -z "$pr" ]; then
             echo "No open PR for $HEAD_SHA"
             exit 0
