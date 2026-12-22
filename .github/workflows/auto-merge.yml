@@ -1,0 +1,44 @@
+name: Auto-merge package PR
+
+# Доверенный workflow публичного репозитория Dimmoks/mtool-registry.
+# Запускается на default-ветке после завершения Validate package, НЕ делает
+# checkout кода из PR и работает только через GitHub API. PR мёржится, только
+# если проверка зелёная и изменены исключительно packages/*.mtpkg.
+on:
+  workflow_run:
+    workflows: ["Validate package"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+jobs:
+  merge:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge verified package PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          pr=$(gh api "repos/$REPO/commits/$HEAD_SHA/pulls" --jq '.[] | select(.state=="open") | .number' | head -n1)
+          if [ -z "$pr" ]; then
+            echo "No open PR for $HEAD_SHA"
+            exit 0
+          fi
+          # Ещё раз проверяем состав изменений через API (без checkout кода PR).
+          files=$(gh api "repos/$REPO/pulls/$pr/files?per_page=100" --paginate --jq '.[] | [.status, .filename] | @tsv')
+          echo "$files"
+          if echo "$files" | awk -F '\t' '$1=="removed" {exit 1} $2 !~ /^packages\/[^\/]+\.mtpkg$/ {exit 1}'; then
+            gh pr merge "$pr" --repo "$REPO" --squash --delete-branch
+          else
+            echo "PR touches files outside packages/*.mtpkg or removes packages; manual review required."
+            gh pr comment "$pr" --repo "$REPO" --body "Автоматический мёрж остановлен: PR изменяет файлы вне \`packages/*.mtpkg\` или удаляет пакеты. Нужна ручная проверка мейнтейнера."
+            exit 1
+          fi

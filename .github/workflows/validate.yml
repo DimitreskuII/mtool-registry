@@ -1,0 +1,69 @@
+﻿name: Validate package
+
+# Шаблон workflow для ПУБЛИЧНОГО репозитория Dimmoks/mtool-registry (ветка main).
+# Скопируйте файлы из .github/registry-public/ в публичный репозиторий:
+#   workflows/validate.yml     -> .github/workflows/validate.yml
+#   workflows/auto-merge.yml   -> .github/workflows/auto-merge.yml
+#   workflows/publish.yml      -> .github/workflows/publish.yml
+#   CODEOWNERS                 -> .github/CODEOWNERS
+#
+# В PR-проверке НЕТ секретов и ключа реестра: workflow только скачивает
+# закреплённый mtool.exe из Release, сверяет SHA-256 и запускает registry-check.
+# mtool.exe в PR не исполняет код из репозитория и не имеет доступа к секретам.
+on:
+  pull_request:
+    paths:
+      - "packages/**"
+
+permissions:
+  contents: read
+
+env:
+  # ЗАПОЛНИТЕ после выпуска версии CLI с командой registry-check:
+  # URL файла mtool.exe из Release приватного репозитория и его SHA-256.
+  MTOOL_CLI_URL: "https://github.com/Dimmoks/mtool-registry/releases/download/cli-v0.7.0/mtool.exe"
+  MTOOL_CLI_SHA256: "fea58d8a3d5b7bbe5f6193ef04ca9d9aa5c70b54a928c073d01ccc53652ffc5a"
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ensure only packages/*.mtpkg changed
+        shell: pwsh
+        run: |
+          git fetch origin ${{ github.base_ref }} --depth=1
+          $base = "origin/${{ github.base_ref }}"
+          $changed = git diff --name-status "$base...HEAD" -- . ':!packages/*.mtpkg'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($changed) {
+            Write-Host "PR may only add or update packages/*.mtpkg:"
+            $changed | ForEach-Object { Write-Host $_ }
+            exit 1
+          }
+          $removed = git diff --name-status --diff-filter=D "$base...HEAD" -- 'packages/*.mtpkg'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($removed) {
+            Write-Host "Removing packages via PR is not allowed:"
+            $removed | ForEach-Object { Write-Host $_ }
+            exit 1
+          }
+
+      - name: Download pinned mtool.exe
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP "mtool.exe"
+          Invoke-WebRequest -Uri $env:MTOOL_CLI_URL -OutFile $dest -UseBasicParsing
+          $actual = (Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash
+          if ($actual -ne $env:MTOOL_CLI_SHA256.ToUpperInvariant()) {
+            throw "mtool.exe SHA-256 mismatch: expected $env:MTOOL_CLI_SHA256, got $actual"
+          }
+
+      - name: Validate registry packages
+        shell: pwsh
+        run: |
+          & (Join-Path $env:RUNNER_TEMP "mtool.exe") registry-check packages
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

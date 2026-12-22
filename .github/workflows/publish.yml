@@ -1,0 +1,70 @@
+name: Publish packages
+
+# Workflow публичного репозитория Dimmoks/mtool-registry (ветка main).
+# После мёржа пакета загружает его ассетом в GitHub Release с тегом
+# pkg-<id>-<version> (оттуда приложение считает download_count и качает пакет)
+# и отправляет repository_dispatch в приватный репозиторий, где каталог
+# подписывается ключом реестра. Ключа реестра здесь нет.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/*.mtpkg"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publish new packages as GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          before="${{ github.event.before }}"
+          head="${{ github.sha }}"
+          if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
+            files=$(ls packages/*.mtpkg 2>/dev/null || true)
+          else
+            files=$(git diff --name-only --diff-filter=AM "$before" "$head" -- 'packages/*.mtpkg' 2>/dev/null || true)
+            if [ -z "$files" ]; then files=$(ls packages/*.mtpkg 2>/dev/null || true); fi
+          fi
+          for file in $files; do
+            name=$(basename "$file")
+            base="${name%.mtpkg}"
+            if [[ ! "$base" =~ ^(.+)-([0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?)$ ]]; then
+              echo "Unexpected package filename: $name" >&2
+              exit 1
+            fi
+            id="${BASH_REMATCH[1]}"
+            version="${BASH_REMATCH[2]}"
+            tag="pkg-${id}-${version}"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "Release $tag already exists, skipping"
+              continue
+            fi
+            gh release create "$tag" "$file" --title "$id $version" --notes "Package $id $version"
+          done
+
+      - name: Notify private registry workflow
+        env:
+          DISPATCH_TOKEN: ${{ secrets.REGISTRY_DISPATCH_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$DISPATCH_TOKEN" ]; then
+            echo "REGISTRY_DISPATCH_TOKEN is not set; private workflow will pick changes up on schedule/manual run."
+            exit 0
+          fi
+          curl -fsSL -X POST \
+            -H "Authorization: Bearer $DISPATCH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/Dimmoks/MultTool/dispatches" \
+            -d '{"event_type":"package-published"}'

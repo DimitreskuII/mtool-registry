@@ -1,0 +1,5 @@
+# CODEOWNERS для публичного репозитория Dimmoks/mtool-registry.
+# Вместе с branch protection для main (require review from Code Owners для
+# .github/** и запрет прямых пушей) это не даёт PR изменить workflow,
+# который валидирует и мёржит пакеты.
+.github/ @Dimmoks
