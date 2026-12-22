@@ -21,7 +21,9 @@ jobs:
     steps:
       - name: Merge verified package PR
         env:
-          GH_TOKEN: ${{ github.token }}
+          # Мёрж должен идти от имени PAT, а не github.token: события, созданные
+          # github.token, не запускают новые workflow, и Publish packages не стартует.
+          GH_TOKEN: ${{ secrets.REGISTRY_DISPATCH_TOKEN || github.token }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           REPO: ${{ github.repository }}
         shell: bash
