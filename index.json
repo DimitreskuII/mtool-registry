@@ -3,6 +3,28 @@
   "issuedAt": "2026-12-22",
   "items": [
     {
+      "author": "External Developer",
+      "authorKey": "ae0cf86bf8dfb163bd5fbb11ea8f167fdd4ca7a1d23e102dfde0b16eba23fc9a",
+      "authorStatus": "unverified",
+      "category": "files",
+      "downloadUrl": "https://github.com/Dimmoks/mtool-registry/releases/download/pkg-com.example.calculator-1.0.0/com.example.calculator-1.0.0.mtpkg",
+      "downloads": 0,
+      "firstPublishedAt": "2026-12-22",
+      "glyph": "gear",
+      "id": "com.example.calculator",
+      "minAppVersion": "0.1.0",
+      "name": "Калькулятор",
+      "permissions": [],
+      "publishedAt": "2026-12-22",
+      "publishedCount": 1,
+      "sha256": "8971033f69005d911b4881b160284f46698f956093e78e095e2839e1253cf9c4",
+      "size": 64028,
+      "summary": "Вычисляет арифметические выражения прямо в окне модуля",
+      "tier": "B",
+      "url": "packages/com.example.calculator-1.0.0.mtpkg",
+      "version": "1.0.0"
+    },
+    {
       "author": "MTool",
       "authorKey": "e795a4e3a199d7b5e65f58c643076f652d948491f9b593fbc3468ec4b9a6674f",
       "authorStatus": "trusted",
